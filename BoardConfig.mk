@@ -6,6 +6,7 @@
 #
 
 # Generic ARM64 GSI base (system-only, compatible with stock vendor/odm/boot)
+BUILDING_GSI := true
 include build/make/target/board/BoardConfigGsiCommon.mk
 
 TARGET_ARCH := arm64
