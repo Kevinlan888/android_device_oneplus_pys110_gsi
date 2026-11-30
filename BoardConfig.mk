@@ -6,8 +6,15 @@
 #
 
 # Generic ARM64 GSI base (system-only, compatible with stock vendor/odm/boot)
-BUILDING_GSI := true
+# Note: Do NOT set BUILDING_GSI := true (RisingOS replaces AOSP Calendar with Etar,
+# which breaks build/make/target/product/gsi/Android.bp).
 include build/make/target/board/BoardConfigGsiCommon.mk
+
+# Dynamic partition sizing for system.img
+BOARD_SUPER_PARTITION_SIZE := 4299161600
+BOARD_SUPER_PARTITION_GROUPS := main
+BOARD_MAIN_SIZE := 4294967296
+BOARD_MAIN_PARTITION_LIST := system
 
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a-dotprod
