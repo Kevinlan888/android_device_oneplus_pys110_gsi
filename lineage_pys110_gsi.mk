@@ -8,7 +8,6 @@
 # Inherit 64-bit-only GSI base & RisingOS common phone config
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/treble_common_64_only.mk)
 
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 $(call inherit-product, device/oneplus/pys110_gsi/device.mk)
