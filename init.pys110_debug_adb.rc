@@ -1,0 +1,7 @@
+# Override /vendor/build.prop persist.sys.usb.config=none on fresh DSU / wiped boot
+on boot
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    setprop sys.usb.config adb

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rounded corners (exact physical radius from stock ro.oplus.display.rc.size=60,60,60,60) -->
+    <dimen name="rounded_corner_radius">60px</dimen>
+    <dimen name="rounded_corner_radius_top">60px</dimen>
+    <dimen name="rounded_corner_radius_bottom">60px</dimen>
+    <dimen name="rounded_corner_radius_adjustment">0px</dimen>
+    <dimen name="rounded_corner_radius_top_adjustment">0px</dimen>
+    <dimen name="rounded_corner_radius_bottom_adjustment">0px</dimen>
+
+    <!-- Status bar height (exact stock value from android_framework_res_overlay.display.product.26871.apk) -->
+    <dimen name="status_bar_height_default">110px</dimen>
+    <dimen name="status_bar_height_portrait">110px</dimen>
+    <dimen name="status_bar_height_landscape">110px</dimen>
+</resources>

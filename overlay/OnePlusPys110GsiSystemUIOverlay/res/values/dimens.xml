@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Rounded corner & status bar padding calibrated to stock ColorOS 26871 overlay:
+        - Stock stat_padding_start = 28dp (14dp corner padding + 14dp start padding)
+        - Stock stat_padding_end   = 24dp (14dp corner padding + 10dp end padding)
+        - Stock physical corner radius = 60px (20dp @ 480dpi)
+    -->
+    <dimen name="rounded_corner_content_padding">14dp</dimen>
+    <dimen name="status_bar_padding_start">14dp</dimen>
+    <dimen name="status_bar_padding_end">10dp</dimen>
+    <dimen name="status_bar_padding_top">4dp</dimen>
+    <dimen name="status_bar_header_height_keyguard">110px</dimen>
+</resources>

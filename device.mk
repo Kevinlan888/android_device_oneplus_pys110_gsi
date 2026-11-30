@@ -1,0 +1,55 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+# Copyright (C) 2026 RisingOS Revived
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# GSI / Android 16 on stock Android 14 (VNDK 34) vendor compatibility
+PRODUCT_SHIPPING_API_LEVEL := 34
+PRODUCT_EXTRA_VNDK_VERSIONS := 31 32 33 34
+PRODUCT_ENABLE_UFFD_GC := true
+
+# Display density
+PRODUCT_AAPT_CONFIG := normal
+PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+
+# PYS110 System-installed RRO Overlays (in /system/overlay, never shadowed by stock /product)
+PRODUCT_PACKAGES += \
+    OnePlusPys110GsiFrameworksOverlay \
+    OnePlusPys110GsiSystemUIOverlay
+
+# MediaTek IMS (VoLTE / VoNR / VoWiFi)
+$(call inherit-product-if-exists, vendor/mediatek/ims/ims.mk)
+
+PRODUCT_COPY_FILES += \
+    device/oneplus/pys110/configs/permissions/privapp-permissions-mtkims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-mtkims.xml \
+    device/oneplus/pys110/configs/sysconfig/com.mediatek.ims.config.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/com.mediatek.ims.config.xml
+
+# System properties for PYS110 GSI (cutout/DPI/IMS/Bluetooth)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.sf.lcd_density=480 \
+    ro.surface_flinger.has_wide_color_display=false \
+    persist.dbg.ims_volte_enable=1 \
+    persist.dbg.volte_avail_ovr=1 \
+    persist.dbg.vt_avail_ovr=1 \
+    persist.dbg.wfc_avail_ovr=1 \
+    persist.vendor.ims_support=1 \
+    persist.vendor.volte_support=1 \
+    persist.vendor.mtk_wfc_support=1 \
+    persist.vendor.mtk_dynamic_ims_switch=1 \
+    persist.bluetooth.dualconnection.supported=true \
+    persist.vendor.bluetooth.3rd.lhdcv5.support=true \
+    persist.vendor.bluetooth.3rd.lhdcv3.support=true
+
+# Force ADB on first boot for userdebug (essential for fresh DSU / wiped userdata testing)
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.usb.config=adb \
+    ro.adb.secure=0
+PRODUCT_COPY_FILES += \
+    device/oneplus/pys110_gsi/init.pys110_debug_adb.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.pys110_debug_adb.rc
+endif
+
+PRODUCT_SOONG_NAMESPACES += \
+    device/oneplus/pys110_gsi

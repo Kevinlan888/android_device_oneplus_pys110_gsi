@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Display cutout (exact stock spec from android_framework_res_overlay.display.product.26871.apk) -->
+    <!-- Center-origin physical pixels: 84px wide (-42..+42) x 120px tall -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -42,0 L -42,120 L 42,120 L 42,0 Z</string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">@string/config_mainBuiltInDisplayCutout</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+
+    <!-- Brightness configuration (from stock overlay & my_product/build.prop) -->
+    <integer name="config_screenBrightnessSettingMinimum">8</integer>
+    <integer name="config_screenBrightnessSettingMaximum">4095</integer>
+    <integer name="config_screenBrightnessSettingDefault">1795</integer>
+    <integer name="config_screenBrightnessDoze">100</integer>
+    <integer name="config_screenBrightnessDim">16</integer>
+    <bool name="config_automatic_brightness_available">true</bool>
+
+    <!-- Always On Display (AOD) -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_displayBlanksAfterDoze">false</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+    <!-- Smooth display / refresh rate -->
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+    <integer name="config_defaultRefreshRate">60</integer>
+
+    <!-- IMS / VoLTE / VoNR / VoWiFi / ViLTE (MediaTek IMS) -->
+    <bool name="config_dynamic_bind_ims">true</bool>
+    <string translatable="false" name="config_ims_mmtel_package">com.mediatek.ims</string>
+    <string translatable="false" name="config_ims_rcs_package">com.mediatek.ims</string>
+    <string translatable="false" name="config_ims_package_override_string">com.mediatek.ims</string>
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_carrier_wfc_ims_available">true</bool>
+    <integer name="config_volte_replacement_rat">6</integer>
+
+    <!-- Wi-Fi / Tethering -->
+    <bool name="config_wifi_dual_band_support">true</bool>
+    <bool name="config_wifi_background_scan_support">true</bool>
+    <bool name="config_enableAutoPowerModes">true</bool>
+
+    <!-- Vibrator / Haptics -->
+    <bool name="config_enableHapticTextHandle">true</bool>
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- Night Display -->
+    <bool name="config_nightDisplayAvailable">true</bool>
+    <bool name="config_setColorTransformAccelerated">true</bool>
+</resources>
