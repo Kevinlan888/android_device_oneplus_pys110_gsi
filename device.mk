@@ -26,6 +26,12 @@ PRODUCT_BUILD_SUPER_PARTITION := false
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
+# GSI required init & skip_mount.cfg (skips mounting stock /product & /system_ext over symlinks)
+PRODUCT_PACKAGES += \
+    gsi_skip_mount.cfg \
+    init.gsi.rc \
+    init.vndk-nodef.rc
+
 # PYS110 System-installed RRO Overlays (in /system/overlay, never shadowed by stock /product)
 PRODUCT_PACKAGES += \
     OnePlusPys110GsiFrameworksOverlay \
