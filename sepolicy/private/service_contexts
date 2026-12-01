@@ -1,0 +1,7 @@
+# OnePlus Turbo 6X (pys110 / MT6878) GSI service_contexts additions
+# Allow apps/SystemUI/system_server to query MediaTek AIDL Gralloc5 mapper/mediatek
+mapper/mediatek                                         u:object_r:hal_graphics_allocator_service:s0
+
+# MediaTek IMS / WFO services (from stock ColorOS system_ext_service_contexts)
+mwis                                                    u:object_r:radio_service:s0
+wfo                                                     u:object_r:radio_service:s0

@@ -39,4 +39,5 @@ BOARD_USES_SYSTEM_EXTIMAGE := false
 
 # Treble / VNDK
 BOARD_VNDK_VERSION := current
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/oneplus/pys110_gsi/sepolicy/private
 SELINUX_IGNORE_NEVERALLOWS := true
