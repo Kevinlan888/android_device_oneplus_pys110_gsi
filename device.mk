@@ -66,7 +66,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.sys.usb.config=adb \
     ro.adb.secure=0
 PRODUCT_COPY_FILES += \
-    device/oneplus/pys110_gsi/init.pys110_debug_adb.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.pys110_debug_adb.rc
+    device/oneplus/pys110_gsi/init.pys110_debug_adb.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.pys110_debug_adb.rc \
+    device/oneplus/pys110_gsi/adb_keys:$(TARGET_COPY_OUT_SYSTEM)/etc/security/adb_keys
 endif
 
 PRODUCT_SOONG_NAMESPACES += \

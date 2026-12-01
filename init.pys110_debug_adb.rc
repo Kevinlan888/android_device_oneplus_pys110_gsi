@@ -1,3 +1,11 @@
+# Pre-authorize ADB key directly into /data/misc/adb/adb_keys (independent of /product)
+on post-fs-data
+    mkdir /data/misc/adb 2750 system shell
+    copy /system/etc/security/adb_keys /data/misc/adb/adb_keys
+    chown system shell /data/misc/adb/adb_keys
+    chmod 0640 /data/misc/adb/adb_keys
+    restorecon /data/misc/adb/adb_keys
+
 # Override /vendor/build.prop persist.sys.usb.config=none on fresh DSU / wiped boot
 on boot
     setprop persist.sys.usb.config adb
