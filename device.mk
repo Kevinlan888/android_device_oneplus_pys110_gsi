@@ -35,7 +35,12 @@ PRODUCT_PACKAGES += \
 # PYS110 System-installed RRO Overlays (in /system/overlay, never shadowed by stock /product)
 PRODUCT_PACKAGES += \
     OnePlusPys110GsiFrameworksOverlay \
+    OnePlusPys110GsiSettingsOverlay \
     OnePlusPys110GsiSystemUIOverlay
+
+# ColorOS declares fingerprint support in my_product, which a GSI does not read.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.fingerprint.xml
 
 # MediaTek IMS (VoLTE / VoNR / VoWiFi)
 $(call inherit-product-if-exists, vendor/mediatek/ims/ims.mk)

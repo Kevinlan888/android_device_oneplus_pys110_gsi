@@ -3,5 +3,10 @@
 mapper/mediatek                                         u:object_r:hal_graphics_allocator_service:s0
 
 # MediaTek IMS / WFO services (from stock ColorOS system_ext_service_contexts)
+imsa                                                    u:object_r:radio_service:s0
+mtkIms                                                  u:object_r:radio_service:s0
+GbaService                                              u:object_r:radio_service:s0
+imtksms                                                 u:object_r:radio_service:s0
+isubstub                                                u:object_r:radio_service:s0
 mwis                                                    u:object_r:radio_service:s0
 wfo                                                     u:object_r:radio_service:s0
