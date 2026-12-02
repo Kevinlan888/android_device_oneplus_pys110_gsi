@@ -39,6 +39,8 @@ to that binder service directly, so it does not need the ColorOS battery stack.
 - A static receiver handles charger connect/disconnect and package-update events,
   so disconnect disables bypass immediately and the auto controller is restored
   after updates even when the foreground process was just restarted
+- Power and boot receivers only start the foreground controller and update its
+  notification; they never launch an Activity or bring the app UI to the front
 - Refreshes the HAL command every three minutes while active, matching the
   stock watchdog behavior
 - Leaves cell balancing and thermal protection to the vendor charger firmware
