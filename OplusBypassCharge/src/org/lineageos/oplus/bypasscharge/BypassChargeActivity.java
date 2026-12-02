@@ -87,7 +87,8 @@ public final class BypassChargeActivity extends Activity {
             updateStatus();
         });
 
-        thresholdSeekBar.setMax(3);
+        thresholdSeekBar.setMax(BypassChargePreferences.thresholdToProgress(
+                BypassChargePreferences.MAX_THRESHOLD));
         thresholdSeekBar.setProgress(
                 BypassChargePreferences.thresholdToProgress(
                         BypassChargePreferences.getThreshold(this)));

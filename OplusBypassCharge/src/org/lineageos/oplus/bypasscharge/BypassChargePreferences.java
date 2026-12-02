@@ -11,21 +11,33 @@ import android.content.SharedPreferences;
 import android.os.BatteryManager;
 
 final class BypassChargePreferences {
-    static final int DEFAULT_THRESHOLD = 20;
+    static final int DEFAULT_THRESHOLD = 100;
     static final int MIN_THRESHOLD = 20;
-    static final int MAX_THRESHOLD = 80;
+    static final int MAX_THRESHOLD = 100;
     static final int THRESHOLD_STEP = 20;
 
     private static final String PREFERENCES_NAME = "bypass_charge";
     private static final String KEY_ENABLED = "enabled";
     private static final String KEY_ACTIVE = "active";
     private static final String KEY_THRESHOLD = "threshold";
+    private static final String KEY_SETTINGS_VERSION = "settings_version";
+    private static final int SETTINGS_VERSION = 2;
 
     private BypassChargePreferences() {
     }
 
     private static SharedPreferences preferences(Context context) {
-        return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences =
+                context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        if (!preferences.contains(KEY_SETTINGS_VERSION)) {
+            // One-time migration to the requested full-charge behavior. Later
+            // user selections are preserved because the version key remains.
+            preferences.edit()
+                    .putInt(KEY_THRESHOLD, DEFAULT_THRESHOLD)
+                    .putInt(KEY_SETTINGS_VERSION, SETTINGS_VERSION)
+                    .apply();
+        }
+        return preferences;
     }
 
     static boolean isEnabled(Context context) {
