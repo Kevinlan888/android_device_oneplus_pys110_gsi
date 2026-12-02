@@ -18,6 +18,7 @@ final class BypassChargePreferences {
 
     private static final String PREFERENCES_NAME = "bypass_charge";
     private static final String KEY_ENABLED = "enabled";
+    private static final String KEY_AUTO_FULL_CHARGE = "auto_full_charge";
     private static final String KEY_ACTIVE = "active";
     private static final String KEY_THRESHOLD = "threshold";
 
@@ -34,6 +35,17 @@ final class BypassChargePreferences {
 
     static void setEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
+        if (!enabled) {
+            setActive(context, false);
+        }
+    }
+
+    static boolean isAutoFullChargeEnabled(Context context) {
+        return preferences(context).getBoolean(KEY_AUTO_FULL_CHARGE, false);
+    }
+
+    static void setAutoFullChargeEnabled(Context context, boolean enabled) {
+        preferences(context).edit().putBoolean(KEY_AUTO_FULL_CHARGE, enabled).apply();
         if (!enabled) {
             setActive(context, false);
         }

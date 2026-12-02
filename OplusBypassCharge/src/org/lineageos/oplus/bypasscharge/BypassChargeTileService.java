@@ -59,6 +59,14 @@ public final class BypassChargeTileService extends TileService {
             return;
         }
 
+        if (BypassChargePreferences.isAutoFullChargeEnabled(this)) {
+            BypassChargePreferences.setAutoFullChargeEnabled(this, false);
+            startForegroundService(new Intent(this, BypassChargeService.class)
+                    .setAction(BypassChargeService.ACTION_AUTO_DISABLE));
+            updateTile();
+            return;
+        }
+
         boolean enabled = BypassChargePreferences.isEnabled(this);
         if (!enabled && !BypassChargePreferences.isWiredCharging(this)) {
             Toast.makeText(this, R.string.not_plugged, Toast.LENGTH_SHORT).show();
@@ -80,7 +88,8 @@ public final class BypassChargeTileService extends TileService {
         }
 
         boolean supported = OplusChargerClient.isAvailable();
-        boolean enabled = BypassChargePreferences.isEnabled(this);
+        boolean enabled = BypassChargePreferences.isEnabled(this)
+                || BypassChargePreferences.isAutoFullChargeEnabled(this);
         if (!supported) {
             tile.setState(Tile.STATE_UNAVAILABLE);
         } else {

@@ -26,12 +26,16 @@ to that binder service directly, so it does not need the ColorOS battery stack.
 ## Behavior
 
 - QS tile and a simple settings activity
-- Selectable activation threshold: 20 / 40 / 60 / 80 percent
-- Requires a wired charger
-- Starts bypass only when the screen is on and the battery has reached the
-  selected threshold
-- Turns bypass off on screen-off, charger removal, low battery, reboot, or user
-  disable
+- Manual mode with selectable activation thresholds:
+  20 / 40 / 60 / 80 percent
+- Independent **Auto bypass at 100%** mode. It persists across charging
+  sessions, restores its foreground controller after reboot, and starts bypass
+  automatically when a wired charge reaches 100% without arming the manual
+  switch
+- Both modes require a wired charger and an interactive screen
+- Bypass turns off on screen-off, charger removal, low battery, or user disable
+- Auto mode stays armed after charger removal and waits for the next charge;
+  manual mode is single-session
 - Refreshes the HAL command every three minutes while active, matching the
   stock watchdog behavior
 - Leaves cell balancing and thermal protection to the vendor charger firmware

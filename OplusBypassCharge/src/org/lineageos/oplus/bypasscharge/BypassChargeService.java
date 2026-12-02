@@ -29,6 +29,10 @@ public final class BypassChargeService extends Service {
             "org.lineageos.oplus.bypasscharge.action.DISABLE";
     static final String ACTION_EVALUATE =
             "org.lineageos.oplus.bypasscharge.action.EVALUATE";
+    static final String ACTION_AUTO_ENABLE =
+            "org.lineageos.oplus.bypasscharge.action.AUTO_ENABLE";
+    static final String ACTION_AUTO_DISABLE =
+            "org.lineageos.oplus.bypasscharge.action.AUTO_DISABLE";
 
     private static final String CHANNEL_ID = "bypass_charge";
     private static final int NOTIFICATION_ID = 1001;
@@ -40,7 +44,7 @@ public final class BypassChargeService extends Service {
     private final Runnable watchdog = new Runnable() {
         @Override
         public void run() {
-            if (!BypassChargePreferences.isEnabled(BypassChargeService.this)) {
+            if (!hasActiveMode()) {
                 return;
             }
             evaluate(true);
@@ -51,13 +55,15 @@ public final class BypassChargeService extends Service {
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent == null ? null : intent.getAction();
-            if (Intent.ACTION_POWER_DISCONNECTED.equals(action)) {
-                disableAndStop();
-                return;
-            }
-            if (Intent.ACTION_BATTERY_CHANGED.equals(action)
-                    && !BypassChargePreferences.isWiredCharging(context)) {
-                disableAndStop();
+            if (Intent.ACTION_POWER_DISCONNECTED.equals(action)
+                    || (Intent.ACTION_BATTERY_CHANGED.equals(action)
+                    && !BypassChargePreferences.isWiredCharging(context))) {
+                if (BypassChargePreferences.isAutoFullChargeEnabled(context)) {
+                    applyBypass(false, true);
+                    updateNotification(false);
+                } else {
+                    disableAndStop();
+                }
                 return;
             }
             if (Intent.ACTION_SCREEN_OFF.equals(action)) {
@@ -89,20 +95,45 @@ public final class BypassChargeService extends Service {
         if (ACTION_DISABLE.equals(action)) {
             ensureForeground(false);
             BypassChargePreferences.setEnabled(this, false);
+            BypassChargePreferences.setAutoFullChargeEnabled(this, false);
             applyBypass(false, true);
             stopController();
             return START_NOT_STICKY;
         }
 
-        if (!BypassChargePreferences.isEnabled(this)) {
-            if (ACTION_ENABLE.equals(action)) {
-                BypassChargePreferences.setEnabled(this, true);
+        if (ACTION_AUTO_ENABLE.equals(action)) {
+            BypassChargePreferences.setEnabled(this, false);
+            BypassChargePreferences.setAutoFullChargeEnabled(this, true);
+            ensureForeground(BypassChargePreferences.isActive(this));
+            evaluate(true);
+            return START_STICKY;
+        }
+
+        if (ACTION_AUTO_DISABLE.equals(action)) {
+            ensureForeground(false);
+            BypassChargePreferences.setAutoFullChargeEnabled(this, false);
+            if (BypassChargePreferences.isEnabled(this)) {
+                evaluate(true);
             } else {
-                ensureForeground(false);
                 applyBypass(false, true);
                 stopController();
-                return START_NOT_STICKY;
             }
+            return START_NOT_STICKY;
+        }
+
+        if (ACTION_ENABLE.equals(action)) {
+            BypassChargePreferences.setAutoFullChargeEnabled(this, false);
+            BypassChargePreferences.setEnabled(this, true);
+            ensureForeground(BypassChargePreferences.isActive(this));
+            evaluate(true);
+            return START_STICKY;
+        }
+
+        if (!hasActiveMode()) {
+            ensureForeground(false);
+            applyBypass(false, true);
+            stopController();
+            return START_NOT_STICKY;
         }
 
         ensureForeground(BypassChargePreferences.isActive(this));
@@ -124,6 +155,11 @@ public final class BypassChargeService extends Service {
     @Override
     public IBinder onBind(Intent intent) {
         return null;
+    }
+
+    private boolean hasActiveMode() {
+        return BypassChargePreferences.isEnabled(this)
+                || BypassChargePreferences.isAutoFullChargeEnabled(this);
     }
 
     private void ensureForeground(boolean active) {
@@ -153,21 +189,30 @@ public final class BypassChargeService extends Service {
     }
 
     private void evaluate(boolean force) {
-        if (!BypassChargePreferences.isEnabled(this)) {
+        boolean autoFullCharge = BypassChargePreferences.isAutoFullChargeEnabled(this);
+        boolean manualEnabled = BypassChargePreferences.isEnabled(this);
+        if (!autoFullCharge && !manualEnabled) {
             stopController();
             return;
         }
 
-        if (!BypassChargePreferences.isWiredCharging(this)) {
+        boolean wiredCharging = BypassChargePreferences.isWiredCharging(this);
+        if (!autoFullCharge && !wiredCharging) {
             disableAndStop();
             return;
         }
 
         int level = BypassChargePreferences.getBatteryLevel(this);
-        int threshold = BypassChargePreferences.getThreshold(this);
         PowerManager powerManager = getSystemService(PowerManager.class);
         boolean screenOn = powerManager != null && powerManager.isInteractive();
-        boolean shouldApply = level >= threshold && screenOn;
+
+        boolean shouldApply;
+        if (autoFullCharge) {
+            shouldApply = wiredCharging && level >= 100 && screenOn;
+        } else {
+            int threshold = BypassChargePreferences.getThreshold(this);
+            shouldApply = level >= threshold && screenOn;
+        }
 
         boolean success = applyBypass(shouldApply, force);
         updateNotification(success && shouldApply);
@@ -207,13 +252,26 @@ public final class BypassChargeService extends Service {
     }
 
     private Notification buildNotification(boolean active) {
+        boolean autoFullCharge = BypassChargePreferences.isAutoFullChargeEnabled(this);
         int threshold = BypassChargePreferences.getThreshold(this);
-        String title = getString(active
-                ? R.string.notification_active_title
-                : R.string.notification_armed_title);
-        String text = getString(active
-                ? R.string.notification_active_text
-                : R.string.notification_armed_text, threshold);
+
+        String title;
+        String text;
+        if (autoFullCharge) {
+            title = getString(active
+                    ? R.string.notification_auto_active_title
+                    : R.string.notification_auto_armed_title);
+            text = getString(active
+                    ? R.string.notification_auto_active_text
+                    : R.string.notification_auto_armed_text);
+        } else {
+            title = getString(active
+                    ? R.string.notification_active_title
+                    : R.string.notification_armed_title);
+            text = getString(active
+                    ? R.string.notification_active_text
+                    : R.string.notification_armed_text, threshold);
+        }
 
         Intent activityIntent = new Intent(this, BypassChargeActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

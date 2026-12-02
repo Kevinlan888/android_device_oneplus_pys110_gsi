@@ -14,9 +14,14 @@ public final class BootReceiver extends BroadcastReceiver {
         if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
             return;
         }
-        // Bypass charging is intentionally a single-session feature. Never
-        // restore the armed state after a reboot or OTA.
+        // Manual arming is intentionally single-session. Auto full-charge
+        // mode is persistent and restores its foreground controller at boot.
         BypassChargePreferences.setEnabled(context, false);
         OplusChargerClient.setBypass(false);
+        if (BypassChargePreferences.isAutoFullChargeEnabled(context)) {
+            Intent service = new Intent(context, BypassChargeService.class)
+                    .setAction(BypassChargeService.ACTION_EVALUATE);
+            context.startForegroundService(service);
+        }
     }
 }

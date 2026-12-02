@@ -22,6 +22,7 @@ import android.widget.Toast;
 
 public final class BypassChargeActivity extends Activity {
     private Switch enableSwitch;
+    private Switch autoFullChargeSwitch;
     private SeekBar thresholdSeekBar;
     private TextView thresholdText;
     private TextView statusText;
@@ -57,20 +58,28 @@ public final class BypassChargeActivity extends Activity {
         root.requestApplyInsets();
 
         enableSwitch = findViewById(R.id.switch_bypass);
+        autoFullChargeSwitch = findViewById(R.id.switch_auto_full_charge);
         thresholdSeekBar = findViewById(R.id.seek_threshold);
         thresholdText = findViewById(R.id.text_threshold);
         statusText = findViewById(R.id.text_status);
 
         boolean supported = OplusChargerClient.isAvailable();
-        if (BypassChargePreferences.isEnabled(this)
+        boolean autoEnabled = BypassChargePreferences.isAutoFullChargeEnabled(this);
+        if (autoEnabled) {
+            BypassChargePreferences.setEnabled(this, false);
+        } else if (BypassChargePreferences.isEnabled(this)
                 && !BypassChargePreferences.isWiredCharging(this)) {
             BypassChargePreferences.setEnabled(this, false);
         }
 
         enableSwitch.setChecked(BypassChargePreferences.isEnabled(this));
-        enableSwitch.setEnabled(supported);
+        enableSwitch.setEnabled(supported && !autoEnabled);
         enableSwitch.setOnCheckedChangeListener((button, checked) -> {
             if (updatingUi) {
+                return;
+            }
+            if (BypassChargePreferences.isAutoFullChargeEnabled(this)) {
+                updateStatus();
                 return;
             }
             if (checked && !BypassChargePreferences.isWiredCharging(this)) {
@@ -78,12 +87,32 @@ public final class BypassChargeActivity extends Activity {
                 updatingUi = true;
                 enableSwitch.setChecked(false);
                 updatingUi = false;
+                updateStatus();
                 return;
             }
             BypassChargePreferences.setEnabled(this, checked);
             startForAction(checked
                     ? BypassChargeService.ACTION_ENABLE
                     : BypassChargeService.ACTION_DISABLE);
+            updateStatus();
+        });
+
+        autoFullChargeSwitch.setChecked(autoEnabled);
+        autoFullChargeSwitch.setEnabled(supported);
+        autoFullChargeSwitch.setOnCheckedChangeListener((button, checked) -> {
+            if (updatingUi) {
+                return;
+            }
+            BypassChargePreferences.setAutoFullChargeEnabled(this, checked);
+            if (checked) {
+                BypassChargePreferences.setEnabled(this, false);
+                updatingUi = true;
+                enableSwitch.setChecked(false);
+                updatingUi = false;
+                startForAction(BypassChargeService.ACTION_AUTO_ENABLE);
+            } else {
+                startForAction(BypassChargeService.ACTION_AUTO_DISABLE);
+            }
             updateStatus();
         });
 
@@ -124,8 +153,9 @@ public final class BypassChargeActivity extends Activity {
         registerReceiver(batteryReceiver,
                 new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         BypassChargePreferences.registerListener(this, preferenceListener);
-        if (BypassChargePreferences.isEnabled(this)
-                && BypassChargePreferences.isWiredCharging(this)) {
+        if (BypassChargePreferences.isAutoFullChargeEnabled(this)
+                || (BypassChargePreferences.isEnabled(this)
+                && BypassChargePreferences.isWiredCharging(this))) {
             startForAction(BypassChargeService.ACTION_EVALUATE);
         }
         updateStatus();
@@ -145,18 +175,32 @@ public final class BypassChargeActivity extends Activity {
 
     private void updateStatus() {
         boolean supported = OplusChargerClient.isAvailable();
+        boolean autoEnabled = BypassChargePreferences.isAutoFullChargeEnabled(this);
+        boolean manualEnabled = BypassChargePreferences.isEnabled(this);
         boolean plugged = BypassChargePreferences.isWiredCharging(this);
         int level = BypassChargePreferences.getBatteryLevel(this);
         int threshold = BypassChargePreferences.getThreshold(this);
 
-        enableSwitch.setEnabled(supported);
+        updatingUi = true;
+        autoFullChargeSwitch.setChecked(autoEnabled);
+        enableSwitch.setChecked(manualEnabled);
+        updatingUi = false;
+
+        autoFullChargeSwitch.setEnabled(supported);
+        enableSwitch.setEnabled(supported && !autoEnabled);
+        thresholdSeekBar.setEnabled(supported && !autoEnabled);
+
         if (!supported) {
             statusText.setText(R.string.status_unsupported);
+        } else if (autoEnabled) {
+            statusText.setText(BypassChargePreferences.isActive(this)
+                    ? R.string.status_auto_active
+                    : R.string.status_auto_waiting);
         } else if (!plugged) {
             statusText.setText(R.string.status_not_charging);
         } else if (BypassChargePreferences.isActive(this)) {
             statusText.setText(getString(R.string.status_active, threshold));
-        } else if (BypassChargePreferences.isEnabled(this)) {
+        } else if (manualEnabled) {
             statusText.setText(getString(R.string.status_waiting, threshold));
         } else {
             statusText.setText(getString(R.string.status_charging, Math.max(level, 0)));
