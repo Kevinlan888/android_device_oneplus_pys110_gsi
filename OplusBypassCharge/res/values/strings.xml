@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bypass charging</string>
+    <string name="tile_label">Bypass charging</string>
+    <string name="title">Bypass charging</string>
+    <string name="summary">Power the system directly after the battery reaches the selected threshold. This reduces heat while gaming or under heavy load. Enabling it arms the feature for the current wired charging session only.</string>
+    <string name="enable_bypass">Enable bypass charging</string>
+    <string name="threshold_title">Activation threshold</string>
+    <string name="threshold_value">%1$d%%</string>
+    <string name="status_charging">Battery %1$d%% · wired charger connected</string>
+    <string name="status_not_charging">Connect a wired charger to use bypass charging.</string>
+    <string name="status_waiting">Armed. Bypass charging starts when the battery reaches %1$d%% with the screen on.</string>
+    <string name="status_active">Bypass charging is active at the %1$d%% threshold.</string>
+    <string name="status_unsupported">The OPlus charger HAL is unavailable on this build.</string>
+    <string name="footnote">When the screen turns off, the battery drops below the threshold, or the charger is disconnected, the system returns to normal charging. Dual-cell and temperature protection remain controlled by the vendor charger firmware.</string>
+    <string name="not_plugged">Connect a wired charger first.</string>
+    <string name="notification_channel">Bypass charging status</string>
+    <string name="notification_active_title">Bypass charging is active</string>
+    <string name="notification_armed_title">Bypass charging is armed</string>
+    <string name="notification_active_text">The system is powered directly at the %1$d%% threshold.</string>
+    <string name="notification_armed_text">Waiting for the battery to reach %1$d%%.</string>
+    <string name="notification_turn_off">Turn off</string>
+</resources>

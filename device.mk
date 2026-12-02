@@ -38,6 +38,10 @@ PRODUCT_PACKAGES += \
     OnePlusPys110GsiSettingsOverlay \
     OnePlusPys110GsiSystemUIOverlay
 
+# OPlus charger HAL bypass-charging control (QS tile + policy)
+PRODUCT_PACKAGES += \
+    OplusBypassCharge
+
 # ColorOS declares fingerprint support in my_product, which a GSI does not read.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.fingerprint.xml

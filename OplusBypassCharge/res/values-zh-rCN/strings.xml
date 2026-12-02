@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">旁路供电</string>
+    <string name="tile_label">旁路供电</string>
+    <string name="title">旁路供电</string>
+    <string name="summary">充电至生效电量后优先向系统供电，降低游戏或高负载场景下的设备发热。开启后仅对本次有线充电生效。</string>
+    <string name="enable_bypass">开启旁路供电</string>
+    <string name="threshold_title">生效电量</string>
+    <string name="threshold_value">%1$d%%</string>
+    <string name="status_charging">当前电量 %1$d%% · 已连接有线充电器</string>
+    <string name="status_not_charging">请先连接有线充电器再开启旁路供电。</string>
+    <string name="status_waiting">已待命，电量达到 %1$d%% 且屏幕亮起后启用旁路供电。</string>
+    <string name="status_active">旁路供电已启用，当前生效电量为 %1$d%%。</string>
+    <string name="status_unsupported">当前系统未找到 OPlus 充电 HAL。</string>
+    <string name="footnote">熄屏、电量低于生效值或拔出充电器后会自动恢复正常充电。双电芯与温控保护仍由原厂充电固件负责。</string>
+    <string name="not_plugged">请先连接有线充电器。</string>
+    <string name="notification_channel">旁路供电状态</string>
+    <string name="notification_active_title">旁路供电已开启</string>
+    <string name="notification_armed_title">旁路供电已待命</string>
+    <string name="notification_active_text">当前正以 %1$d%% 生效电量向系统直接供电。</string>
+    <string name="notification_armed_text">等待电量达到 %1$d%%。</string>
+    <string name="notification_turn_off">关闭</string>
+</resources>
