@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bypass loop -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,27 C40,19 68,19 80,27"
+        android:strokeColor="#42E6C5"
+        android:strokeLineCap="round"
+        android:strokeWidth="5.2" />
+    <path
+        android:fillColor="#42E6C5"
+        android:pathData="M82,27 L69.5,23.5 L74.2,35 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M80,81 C68,89 40,89 28,81"
+        android:strokeColor="#42E6C5"
+        android:strokeLineCap="round"
+        android:strokeWidth="5.2" />
+    <path
+        android:fillColor="#42E6C5"
+        android:pathData="M26,81 L38.5,84.5 L33.8,73 Z" />
+
+    <!-- Battery body and terminal -->
+    <path
+        android:fillColor="#092231"
+        android:pathData="M39,34 H69 A10,10 0 0,1 79,44 V64 A10,10 0 0,1 69,74 H39 A10,10 0 0,1 29,64 V44 A10,10 0 0,1 39,34 Z"
+        android:strokeColor="#F5FBFF"
+        android:strokeWidth="4.5" />
+    <path
+        android:fillColor="#F5FBFF"
+        android:pathData="M48,27 H60 A5,5 0 0,1 65,32 A5,5 0 0,1 60,37 H48 A5,5 0 0,1 43,32 A5,5 0 0,1 48,27 Z" />
+
+    <!-- Lightning -->
+    <path
+        android:fillColor="#FFD84A"
+        android:pathData="M59.5,39 L42.5,59 H53.2 L48.7,70 L66.2,50.5 H55.3 Z" />
+</vector>
