@@ -36,6 +36,9 @@ to that binder service directly, so it does not need the ColorOS battery stack.
 - Bypass turns off on screen-off, charger removal, low battery, or user disable
 - Auto mode stays armed after charger removal and waits for the next charge;
   manual mode is single-session
+- A static receiver handles charger connect/disconnect and package-update events,
+  so disconnect disables bypass immediately and the auto controller is restored
+  after updates even when the foreground process was just restarted
 - Refreshes the HAL command every three minutes while active, matching the
   stock watchdog behavior
 - Leaves cell balancing and thermal protection to the vendor charger firmware
