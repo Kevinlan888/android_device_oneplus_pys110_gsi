@@ -26,9 +26,7 @@ to that binder service directly, so it does not need the ColorOS battery stack.
 ## Behavior
 
 - QS tile and a simple settings activity
-- Selectable activation threshold: 20 / 40 / 60 / 80 / 100 percent
-- Default activation threshold is 100 percent, so the current charging session
-  completes normally and bypass is entered automatically once the battery is full
+- Selectable activation threshold: 20 / 40 / 60 / 80 percent
 - Requires a wired charger
 - Starts bypass only when the screen is on and the battery has reached the
   selected threshold
