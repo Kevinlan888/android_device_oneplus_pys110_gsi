@@ -9,5 +9,5 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_pys110_gsi.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_pys110_gsi-bp4a-userdebug \
-    lineage_pys110_gsi-bp4a-user
+    lineage_pys110_gsi-cp2a-userdebug \
+    lineage_pys110_gsi-cp2a-user
