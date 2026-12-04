@@ -1,0 +1,16 @@
+# OnePlus Turbo 6X (pys110 / MT6878) ccci_rpcd / modem SAR table properties
+ro.product.hw                                           u:object_r:exported_default_prop:s0
+ro.product.sar_operator_map                             u:object_r:exported_default_prop:s0
+ro.build.version.svn.c                                  u:object_r:exported_default_prop:s0
+ro.build.version.svn                                    u:object_r:exported_default_prop:s0
+ro.build.version.ota                                    u:object_r:exported_default_prop:s0
+ro.separate.soft                                        u:object_r:exported_default_prop:s0
+
+# MediaTek IMS config notification (prevents com.mediatek.ims crash on SystemProperties.set)
+vendor.ril.imsconfig.force.notify                       u:object_r:radio_prop:s0
+
+# OPlus / SIPA audio HAL debug properties
+persist.sys.assert.panic                                u:object_r:exported_system_prop:s0
+sipa.hal.debug                                          u:object_r:exported_default_prop:s0
+sipa.hal.pcmdump                                        u:object_r:exported_default_prop:s0
+sipa.timer                                              u:object_r:exported_default_prop:s0
