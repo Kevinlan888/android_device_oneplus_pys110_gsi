@@ -1,3 +1,9 @@
 # OnePlus Turbo 6X (pys110 / MT6878) vendor compatibility rules
 allow hal_vibrator_server input_device:chr_file rw_file_perms;
 allow init socket_device:sock_file { create setattr unlink };
+
+# Boot-time ccci_mdinit pacing helper (prevents MD1 MRS/USIME NULL memcpy race)
+type pys110_modem_pace, domain;
+type pys110_modem_pace_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(pys110_modem_pace)
+permissive pys110_modem_pace;

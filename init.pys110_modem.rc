@@ -1,0 +1,10 @@
+# Pace ccci_mdinit during MD1 bootup to prevent MRS/USIME NULL memcpy race
+# (FDD_usime_set_classmark2_and_3 -> __wrap_memcpy(dst, NULL, 5) -> MPU_NOT_ALLOW).
+service pys110_modem_pace /system/system_ext/bin/pys110_modem_pace.sh
+    user root
+    group root system
+    oneshot
+    disabled
+
+on property:vendor.mtk.md1.status=bootup
+    start pys110_modem_pace

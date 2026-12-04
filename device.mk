@@ -53,6 +53,11 @@ PRODUCT_COPY_FILES += \
     device/oneplus/pys110/configs/permissions/privapp-permissions-mtkims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-mtkims.xml \
     device/oneplus/pys110/configs/sysconfig/com.mediatek.ims.config.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/com.mediatek.ims.config.xml
 
+# Pace ccci_mdinit during MD1 bootup to prevent MRS/USIME NULL memcpy MPU_NOT_ALLOW race
+PRODUCT_COPY_FILES += \
+    device/oneplus/pys110_gsi/init.pys110_modem.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.pys110_modem.rc \
+    device/oneplus/pys110_gsi/scripts/pys110_modem_pace.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/pys110_modem_pace.sh
+
 # System properties for PYS110 GSI (cutout/DPI/IMS/Bluetooth)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.sf.lcd_density=480 \

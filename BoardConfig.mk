@@ -27,10 +27,11 @@ TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := true
 TARGET_SCREEN_DENSITY := 480
 
-# Single-image GSI (system.img contains /system, /system/product, /system/system_ext)
+# Single-image RW-friendly ext4 GSI (no shared_blocks, 512 MiB reserved space)
 # Works directly with DSU Loader and fastbootd "fastboot flash system system.img"
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 67108864
+BOARD_EXT4_SHARE_DUP_BLOCKS := false
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 536870912
 TARGET_COPY_OUT_PRODUCT := system/product
 TARGET_COPY_OUT_SYSTEM_EXT := system/system_ext
 

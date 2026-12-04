@@ -5,9 +5,16 @@ on post-fs-data
     chown system shell /data/misc/adb/adb_keys
     chmod 0640 /data/misc/adb/adb_keys
     restorecon /data/misc/adb/adb_keys
+    mkdir /data/adbroot 0700 system system
+    write /data/adbroot/enabled 1
+    chown system system /data/adbroot/enabled
+    chmod 0600 /data/adbroot/enabled
+    restorecon_recursive /data/adbroot
 
 # Override /vendor/build.prop persist.sys.usb.config=none on fresh DSU / wiped boot
+# and enable adb root by default for RW system debugging.
 on boot
+    setprop service.adb.root 1
     setprop persist.sys.usb.config adb
     setprop sys.usb.config adb
 
